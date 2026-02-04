@@ -1,0 +1,24 @@
+{% extends "layout.html" %}
+{% block content %}
+
+{% if mode == "create" %}
+  <h3>Create Task</h3>
+  <form method="POST">
+    <div>Title: <input name="title" /></div>
+    <div>Body: <textarea name="body" rows="6" cols="60"></textarea></div>
+    <button type="submit">Create</button>
+  </form>
+{% else %}
+  {% if task %}
+    <h3>Task #{{ task.id }}</h3>
+    <div><b>Title:</b> {{ task.title }}</div>
+    <div><b>Owner:</b> {{ task.owner_username }} (owner_id={{ task.owner_id }})</div>
+    <div><b>Created:</b> {{ task.created_at }}</div>
+    <hr/>
+    <pre>{{ task.body }}</pre>
+  {% else %}
+    <p>No such task.</p>
+  {% endif %}
+{% endif %}
+
+{% endblock %}
